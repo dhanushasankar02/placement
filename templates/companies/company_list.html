@@ -18,7 +18,7 @@
     </div>
     
     {% if companies %}
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px;">
             {% for company in companies %}
                 <div class="card" style="margin: 0; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>

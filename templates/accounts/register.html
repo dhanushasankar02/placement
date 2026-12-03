@@ -5,7 +5,7 @@
 {% block content %}
 <div style="max-width: 520px; margin: 30px auto; width: 100%;">
     <!-- Tabs to switch registration roles -->
-    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+    <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
         <a href="?role=student" class="btn {% if role == 'student' %}btn-primary{% else %}btn-secondary{% endif %}" style="flex: 1; padding: 12px; font-weight: 600;">
             <i class="fa-solid fa-user-graduate"></i> Register as Student
         </a>

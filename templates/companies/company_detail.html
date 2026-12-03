@@ -3,7 +3,7 @@
 {% block title %}{{ company.name }} - Details{% endblock %}
 
 {% block content %}
-<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start;">
+<div class="grid-1-2">
     
     <!-- Left Column: Details -->
     <div class="card" style="padding: 24px;">
@@ -22,17 +22,17 @@
         </div>
         
         <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-            <div>
+            <div class="kv-row">
                 <span style="color: var(--text-muted);">Website:</span>
-                <span style="float: right;"><a href="{{ company.website }}" target="_blank" style="font-weight: 500;">{{ company.website|default:"Not Provided" }}</a></span>
+                <span><a href="{{ company.website }}" target="_blank" style="font-weight: 500;">{{ company.website|default:"Not Provided" }}</a></span>
             </div>
-            <div>
+            <div class="kv-row">
                 <span style="color: var(--text-muted);">Contact Email:</span>
-                <span style="float: right; font-weight: 500;">{{ company.contact_email }}</span>
+                <span style="font-weight: 500;">{{ company.contact_email }}</span>
             </div>
-            <div>
+            <div class="kv-row">
                 <span style="color: var(--text-muted);">Contact Phone:</span>
-                <span style="float: right; font-weight: 500;">{{ company.contact_phone|default:"Not Provided" }}</span>
+                <span style="font-weight: 500;">{{ company.contact_phone|default:"Not Provided" }}</span>
             </div>
             <div style="margin-top: 8px;">
                 <span style="color: var(--text-muted); display: block; margin-bottom: 4px;">Headquarters Address:</span>
@@ -61,7 +61,7 @@
             {% if jobs %}
                 <div style="display: flex; flex-direction: column; gap: 14px;">
                     {% for job in jobs %}
-                        <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                        <div class="flex-responsive" style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
                             <div>
                                 <h4 style="font-size: 15px; margin: 0;"><a href="{% url 'jobs:job_detail' pk=job.pk %}">{{ job.title }}</a></h4>
                                 <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">{{ job.location }} &bull; {{ job.get_job_type_display }}</p>

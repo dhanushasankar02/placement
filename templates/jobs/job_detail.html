@@ -3,7 +3,7 @@
 {% block title %}{{ job.title }} at {{ job.company.name }} - Details{% endblock %}
 
 {% block content %}
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+<div class="grid-2-1">
     
     <!-- Left Column: Details -->
     <div>
@@ -52,21 +52,21 @@
             <h3 style="font-size: 16px; margin-bottom: 16px;">Opportunity Details</h3>
             
             <div style="display: flex; flex-direction: column; gap: 14px; font-size: 13px;">
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);"><i class="fa-solid fa-location-dot" style="margin-right: 6px;"></i> Job Location:</span>
-                    <span style="float: right; font-weight: 600;">{{ job.location }}</span>
+                    <span style="font-weight: 600;">{{ job.location }}</span>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);"><i class="fa-solid fa-briefcase" style="margin-right: 6px;"></i> Job Type:</span>
-                    <span style="float: right; font-weight: 600;">{{ job.get_job_type_display }}</span>
+                    <span style="font-weight: 600;">{{ job.get_job_type_display }}</span>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);"><i class="fa-solid fa-graduation-cap" style="margin-right: 6px;"></i> Min CGPA criteria:</span>
-                    <span style="float: right; font-weight: 600; color: var(--primary);">{{ job.eligibility_criteria }}</span>
+                    <span style="font-weight: 600; color: var(--primary);">{{ job.eligibility_criteria }}</span>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);"><i class="fa-regular fa-clock" style="margin-right: 6px;"></i> Application Deadline:</span>
-                    <span style="float: right; font-weight: 600;">{{ job.application_deadline|date:"M d, Y - h:i A" }}</span>
+                    <span style="font-weight: 600;">{{ job.application_deadline|date:"M d, Y - h:i A" }}</span>
                 </div>
             </div>
             

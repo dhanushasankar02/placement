@@ -3,7 +3,7 @@
 {% block title %}My Profile - Placement Portal{% endblock %}
 
 {% block content %}
-<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start;">
+<div class="grid-1-2">
     
     <!-- User Card -->
     <div class="card" style="text-align: center; padding: 32px 20px;">
@@ -26,7 +26,7 @@
         
         {% if user.role == 'student' %}
             {% if profile %}
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="grid-2" style="gap: 20px;">
                     <div>
                         <h5 style="color: var(--text-muted); font-weight: 500; font-size: 12px; text-transform: uppercase;">Roll Number</h5>
                         <p style="font-weight: 600; font-size: 15px; margin-top: 4px;">{{ profile.roll_number }}</p>
@@ -88,7 +88,7 @@
             
         {% elif user.role == 'company' %}
             {% if profile %}
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="grid-2" style="gap: 20px;">
                     <div>
                         <h5 style="color: var(--text-muted); font-weight: 500; font-size: 12px; text-transform: uppercase;">Company Name</h5>
                         <p style="font-weight: 600; font-size: 15px; margin-top: 4px;">{{ profile.name }}</p>
@@ -109,7 +109,7 @@
                         <h5 style="color: var(--text-muted); font-weight: 500; font-size: 12px; text-transform: uppercase;">Contact Phone</h5>
                         <p style="font-weight: 600; font-size: 15px; margin-top: 4px;">{{ profile.contact_phone|default:"Not Provided" }}</p>
                     </div>
-                    <div style="grid-column: span 2;">
+                    <div class="grid-span-2">
                         <h5 style="color: var(--text-muted); font-weight: 500; font-size: 12px; text-transform: uppercase;">About Description</h5>
                         <p style="font-size: 14px; margin-top: 4px; line-height: 1.5;">{{ profile.description|default:"No description provided." }}</p>
                     </div>

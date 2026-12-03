@@ -199,6 +199,53 @@
     .selector-control select:focus {
         border-color: var(--primary);
     }
+
+    @media (max-width: 991px) {
+        .webmail-container {
+            flex-direction: column;
+            height: auto;
+            min-height: 0;
+        }
+        .email-list-pane {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid var(--border-color);
+            max-height: 340px;
+        }
+        .email-subject {
+            max-width: 100%;
+        }
+        .email-meta-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .email-detail-header,
+        .email-detail-body {
+            padding: 16px;
+        }
+        .email-meta-val {
+            word-break: break-word;
+        }
+        .email-actions-row {
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .email-actions-row .email-date {
+            white-space: nowrap;
+        }
+        .selector-control,
+        .selector-control form,
+        .selector-control select {
+            width: 100%;
+            min-width: 0;
+        }
+        .selector-control form {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
 </style>
 {% endblock %}
 
@@ -299,7 +346,7 @@
                             {% endif %}
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="email-actions-row" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                         <div class="email-date" style="font-size: 13px; font-weight: 500;">
                             <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
                             {{ active_email.sent_at|date:"F d, Y - g:i A" }}

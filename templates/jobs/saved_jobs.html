@@ -8,7 +8,7 @@
     <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 24px;">Jobs you have bookmarked to review or apply for later.</p>
     
     {% if saved %}
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+        <div class="grid-cards">
             {% for entry in saved %}
                 <div class="card" style="margin: 0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>

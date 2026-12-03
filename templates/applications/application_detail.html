@@ -3,7 +3,7 @@
 {% block title %}Application Review - {{ application.student.user.get_full_name }}{% endblock %}
 
 {% block content %}
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+<div class="grid-2-1">
     
     <!-- Left Column: Details -->
     <div>
@@ -25,7 +25,7 @@
             <div>
                 <h4 style="font-size: 15px; margin-bottom: 8px;">Candidate Resume</h4>
                 {% if application.resume %}
-                    <div style="display: flex; align-items: center; justify-content: space-between; background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px; border-radius: var(--radius-sm);">
+                    <div class="flex-responsive" style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px; border-radius: var(--radius-sm);">
                         <span style="font-size: 13px; font-weight: 600; color: #15803d;"><i class="fa-solid fa-file-pdf"></i> Resume CV Attachment</span>
                         <a href="{{ application.resume.url }}" target="_blank" class="btn btn-primary" style="padding: 6px 14px; font-size: 12px; background-color: #16a34a; color: white;">Download PDF</a>
                     </div>
@@ -38,26 +38,26 @@
         <!-- Student profile overview -->
         <div class="card" style="padding: 24px;">
             <h3 style="margin-bottom: 16px;">Candidate Profile Details</h3>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13px; margin-bottom: 20px;">
-                <div>
+            <div class="grid-2" style="gap: 16px; font-size: 13px; margin-bottom: 20px;">
+                <div class="kv-row">
                     <span style="color: var(--text-muted);">Name:</span>
-                    <strong style="float: right;">{{ application.student.user.get_full_name }}</strong>
+                    <strong>{{ application.student.user.get_full_name }}</strong>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);">Roll Number:</span>
-                    <strong style="float: right;">{{ application.student.roll_number }}</strong>
+                    <strong>{{ application.student.roll_number }}</strong>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);">Course:</span>
-                    <strong style="float: right;">{{ application.student.course }}</strong>
+                    <strong>{{ application.student.course }}</strong>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);">Department:</span>
-                    <strong style="float: right;">{{ application.student.department }}</strong>
+                    <strong>{{ application.student.department }}</strong>
                 </div>
-                <div>
+                <div class="kv-row">
                     <span style="color: var(--text-muted);">CGPA Score:</span>
-                    <strong style="float: right; color: var(--primary);">{{ application.student.cgpa }}</strong>
+                    <strong style="color: var(--primary);">{{ application.student.cgpa }}</strong>
                 </div>
             </div>
             <a href="{% url 'students:student_detail' pk=application.student.pk %}" class="btn btn-secondary" style="width: 100%; font-size: 13px;">View Full Profile Timeline</a>

@@ -9,7 +9,7 @@
 </div>
 
 <!-- Progress metrics row -->
-<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 30px; align-items: start;">
+<div class="grid-1-2" style="margin-bottom: 30px;">
     
     <!-- Placement percentage ring meter -->
     <div class="card" style="text-align: center; padding: 30px;">
@@ -37,26 +37,26 @@
     <!-- Pipeline stats -->
     <div class="card" style="padding: 24px;">
         <h3 style="margin-bottom: 16px;">Recruitment Pipeline Summary</h3>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px;">
-            <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+        <div class="grid-2" style="gap: 20px; font-size: 14px;">
+            <div class="kv-row" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                 <span style="color: var(--text-muted);">Total Candidates Registered:</span>
-                <strong style="float: right;">{{ total_students }}</strong>
+                <strong>{{ total_students }}</strong>
             </div>
-            <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+            <div class="kv-row" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                 <span style="color: var(--text-muted);">Total Job Openings:</span>
-                <strong style="float: right;">{{ total_jobs }}</strong>
+                <strong>{{ total_jobs }}</strong>
             </div>
-            <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+            <div class="kv-row" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                 <span style="color: var(--text-muted);">Total Applications Submitted:</span>
-                <strong style="float: right;">{{ total_applications }}</strong>
+                <strong>{{ total_applications }}</strong>
             </div>
-            <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+            <div class="kv-row" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                 <span style="color: var(--text-muted);">Total Interview Rounds:</span>
-                <strong style="float: right;">{{ total_interviews }}</strong>
+                <strong>{{ total_interviews }}</strong>
             </div>
-            <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px; grid-column: span 2;">
+            <div class="kv-row grid-span-2" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                 <span style="color: var(--text-muted);">Average Candidate CGPA:</span>
-                <strong style="float: right; color: var(--primary);">{{ average_cgpa }}</strong>
+                <strong style="color: var(--primary);">{{ average_cgpa }}</strong>
             </div>
         </div>
     </div>

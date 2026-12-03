@@ -9,7 +9,7 @@
             <h2 style="margin: 0;">My Notifications</h2>
             <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0;">View all system and application activity in chronological lifecycle order.</p>
         </div>
-        <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; max-width: 100%;">
             <span style="color: var(--text-muted); font-weight: 500;">Sort:</span>
             <a href="?sort=asc" class="btn {% if sort_order == 'asc' %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 5px 12px; font-size: 12px; text-decoration: none;">
                 <i class="fa-solid fa-arrow-down-short-wide"></i> Timeline (Step-by-Step)
@@ -25,8 +25,8 @@
     {% if notifications %}
         <div style="display: flex; flex-direction: column; gap: 12px;">
             {% for note in notifications %}
-                <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; {% if not note.is_read %}background-color: #f0fdfa; border-left: 4px solid var(--success);{% endif %}">
-                    <div>
+                <div class="flex-responsive" style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); {% if not note.is_read %}background-color: #f0fdfa; border-left: 4px solid var(--success);{% endif %}">
+                    <div style="min-width: 0; flex: 1 1 220px;">
                         <h4 style="font-size: 15px; margin: 0; display: flex; align-items: center; gap: 8px;">
                             {{ note.title }}
                             {% if not note.is_read %}

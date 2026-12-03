@@ -52,13 +52,17 @@
             padding: 0;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
-            overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -154,6 +158,7 @@
         .wrapper {
             margin-left: 260px;
             width: calc(100% - 260px);
+            min-width: 0;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -218,6 +223,8 @@
         main {
             padding: 32px;
             flex-grow: 1;
+            min-width: 0;
+            width: 100%;
         }
 
         /* Footer */
@@ -239,6 +246,8 @@
             padding: 24px;
             margin-bottom: 24px;
             transition: var(--transition);
+            min-width: 0;
+            max-width: 100%;
         }
 
         .card:hover {
@@ -258,6 +267,7 @@
             transition: var(--transition);
             border: none;
             font-family: inherit;
+            white-space: nowrap;
         }
 
         .btn-primary {
@@ -297,6 +307,7 @@
             font-weight: 600;
             border-radius: 50px;
             text-transform: capitalize;
+            white-space: nowrap;
         }
 
         .badge-success { background-color: var(--success-bg); color: var(--success); }
@@ -306,8 +317,11 @@
 
         /* Tables */
         .table-responsive {
+            display: block;
             width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
@@ -395,6 +409,115 @@
             font-size: 16px;
         }
 
+        /* Reusable Responsive Grid & Alignment Utilities */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .grid-2-1 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .grid-1-2 {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 24px;
+        }
+
+        .grid-cards-sm {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 20px;
+        }
+
+        .grid-2 > *,
+        .grid-2-1 > *,
+        .grid-1-2 > *,
+        .grid-cards > *,
+        .grid-cards-sm > * {
+            min-width: 0;
+        }
+
+        .grid-span-2 {
+            grid-column: span 2;
+        }
+
+        .kv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .kv-row > :last-child {
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .flex-responsive {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.5);
+            z-index: 95;
+            backdrop-filter: blur(2px);
+        }
+
+        .sidebar-overlay.open {
+            display: block;
+        }
+
+        .close-sidebar {
+            display: none;
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--text-sidebar);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .close-sidebar:hover {
+            color: #ffffff;
+        }
+
+        .navbar-left {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .navbar-left h3 {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .navbar-right {
+            flex-shrink: 0;
+        }
+
         /* Responsive Breakpoints */
         @media (max-width: 991px) {
             aside {
@@ -410,6 +533,76 @@
             .toggle-sidebar {
                 display: block;
             }
+            .close-sidebar {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .grid-2-1,
+            .grid-1-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 16px;
+                height: 64px;
+            }
+            .navbar-left {
+                gap: 12px;
+            }
+            .navbar-left h3 {
+                font-size: 16px;
+            }
+            .navbar-right {
+                gap: 12px;
+            }
+            main {
+                padding: 16px;
+            }
+            footer {
+                padding: 16px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .grid-2 > *,
+        .grid-2-1 > *,
+        .grid-1-2 > *,
+        .grid-cards > *,
+        .grid-cards-sm > * {
+            min-width: 0;
+        }
+
+        .grid-span-2 {
+                grid-column: span 1;
+            }
+            .card {
+                padding: 18px;
+                margin-bottom: 18px;
+            }
+            .table-responsive th,
+            .table-responsive td {
+                white-space: nowrap;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            .table-responsive th {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-menu .badge {
+                display: none;
+            }
+            .navbar-left h3 {
+                font-size: 15px;
+            }
+            .kv-row > :last-child {
+                text-align: left;
+            }
         }
     </style>
     {% block extra_css %}{% endblock %}
@@ -418,6 +611,7 @@
 
     <!-- Sidebar -->
     {% include 'sidebar.html' %}
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <div class="wrapper">
         <!-- Header / Navbar -->
@@ -441,13 +635,41 @@
     <script>
         // Sidebar Toggle for Mobile
         const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
         const sidebar = document.getElementById('sidebar');
+
+        function closeSidebar() {
+            if (sidebar) sidebar.classList.remove('open');
+            if (sidebarOverlay) sidebarOverlay.classList.remove('open');
+        }
+
+        function openSidebar() {
+            if (sidebar) sidebar.classList.add('open');
+            if (sidebarOverlay) sidebarOverlay.classList.add('open');
+        }
 
         if (sidebarToggle && sidebar) {
             sidebarToggle.addEventListener('click', () => {
-                sidebar.classList.toggle('open');
+                if (sidebar.classList.contains('open')) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
             });
         }
+
+        if (sidebarClose) {
+            sidebarClose.addEventListener('click', closeSidebar);
+        }
+
+        if (sidebarOverlay) {
+            sidebarOverlay.addEventListener('click', closeSidebar);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSidebar();
+        });
     </script>
     {% block extra_js %}{% endblock %}
 </body>
