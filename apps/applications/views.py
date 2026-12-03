@@ -102,28 +102,63 @@ def application_status(request, pk):
                 app.student.placement_status = 'shortlisted'
                 app.student.save()
                 
-            # Send Notification to Student
-            Notification.objects.create(
-                user=app.student.user,
-                title="Application Status Updated",
-                message=f"Your application status for {app.job.title} has been updated to {app.get_status_display()}.",
-            )
+            # Send Notification to Student if status changed
+            if app.status != old_status:
+                Notification.objects.create(
+                    user=app.student.user,
+                    title="Application Status Updated",
+                    message=f"Your application status for {app.job.title} has been updated to {app.get_status_display()}.",
+                )
             
             # Send Email to Student if status is changed to shortlisted
             if app.status == 'shortlisted' and old_status != 'shortlisted':
                 from django.core.mail import send_mail
                 from django.conf import settings
+                from django.template.loader import render_to_string
+                
+                full_name = app.student.user.get_full_name().strip()
+                student_display_name = full_name if len(full_name) > 2 else (f"{app.student.user.username} ({full_name})" if full_name else app.student.user.username)
+                job_title = app.job.title
+                company_name = app.job.company.name if app.job.company else "Campus Recruiter"
                 
                 subject = "Congratulations! You have been shortlisted"
-                message = f"Dear {app.student.user.get_full_name()},\n\nWe are pleased to inform you that your application for {app.job.title} has been shortlisted. Please check your calendar for scheduled interview rounds."
+                plain_message = (
+                    f"Dear {student_display_name},\n\n"
+                    f"Congratulations! We are delighted to inform you that your application for the position of '{job_title}' at {company_name} has been shortlisted.\n\n"
+                    f"Candidate Details:\n"
+                    f"• Name: {student_display_name}\n"
+                    f"• Roll Number: {app.student.roll_number}\n"
+                    f"• Position: {job_title}\n"
+                    f"• Company: {company_name}\n"
+                    f"• CTC Package: {app.job.salary_package}\n"
+                    f"• Location: {app.job.location}\n"
+                    f"• Status: Shortlisted\n\n"
+                    f"Please check your Placement Portal calendar and account for scheduled interview rounds.\n\n"
+                    f"Best Regards,\n"
+                    f"Training & Placement Cell\n"
+                    f"PlacePortal Recruitment Team"
+                )
+                
+                email_context = {
+                    'student_name': student_display_name,
+                    'roll_number': app.student.roll_number,
+                    'job_title': job_title,
+                    'company_name': company_name,
+                    'salary_package': app.job.salary_package,
+                    'location': app.job.location,
+                    'portal_url': request.build_absolute_uri('/dashboard/'),
+                    'subject': subject,
+                }
+                html_message = render_to_string('notifications/emails/shortlisted_email.html', email_context)
                 
                 recipient_list = [app.student.user.email]
                 if recipient_list[0]:
                     send_mail(
                         subject,
-                        message,
+                        plain_message,
                         settings.DEFAULT_FROM_EMAIL,
                         recipient_list,
+                        html_message=html_message,
                         fail_silently=True,
                     )
             

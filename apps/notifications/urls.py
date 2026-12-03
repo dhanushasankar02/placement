@@ -9,4 +9,5 @@ urlpatterns = [
     path('unread/', views.unread_notifications, name='unread_notifications'),
     path('email-templates/', views.email_templates, name='email_templates'),
     path('webmail/', views.webmail, name='webmail'),
+    path('webmail/send-real/<int:pk>/', views.send_real_email, name='send_real_email'),
 ]

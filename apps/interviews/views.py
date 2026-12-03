@@ -39,10 +39,11 @@ def interview_schedule(request, app_id=None):
             interview.save()
             
             # Notify student
+            formatted_date = interview.interview_date.strftime("%B %d, %Y at %I:%M %p") if hasattr(interview.interview_date, 'strftime') else str(interview.interview_date)
             Notification.objects.create(
                 user=interview.application.student.user,
                 title="New Interview Scheduled",
-                message=f"Recruiter scheduled an interview '{interview.round_name}' on {interview.interview_date}."
+                message=f"Recruiter scheduled an interview '{interview.round_name}' on {formatted_date}."
             )
             
             # Send Email to Student

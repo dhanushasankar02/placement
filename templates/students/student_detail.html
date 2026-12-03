@@ -73,6 +73,13 @@
                     <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 13px;">Update Status</button>
                 </form>
             </div>
+            
+            <div class="card" style="padding: 20px;">
+                <h4 style="font-size: 14px; margin-bottom: 12px;">Student Communications</h4>
+                <a href="{% url 'notifications:webmail' %}?email={{ student.user.email }}" class="btn btn-secondary" style="width: 100%; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-solid fa-envelope-open-text"></i> View Student Webmail
+                </a>
+            </div>
         {% endif %}
     </div>
     

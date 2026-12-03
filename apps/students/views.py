@@ -204,17 +204,24 @@ def interview_schedule(request):
 
 @login_required
 def placement_status(request):
-    try:
-        student = request.user.student_profile
-    except StudentProfile.DoesNotExist:
-        return redirect('accounts:edit_profile')
-        
     if request.method == 'POST' and request.user.role in ['admin', 'officer']:
+        student_pk = request.POST.get('student_pk')
+        if student_pk:
+            student = get_object_or_404(StudentProfile, pk=student_pk)
+        else:
+            student = getattr(request.user, 'student_profile', None)
+            if not student:
+                return redirect('dashboard:home')
         status = request.POST.get('status')
         if status in ['unplaced', 'shortlisted', 'placed']:
             student.placement_status = status
             student.save()
             messages.success(request, f"Placement status updated to {status.capitalize()}.")
         return redirect('students:student_detail', pk=student.pk)
+
+    try:
+        student = request.user.student_profile
+    except StudentProfile.DoesNotExist:
+        return redirect('accounts:edit_profile')
         
     return render(request, 'students/placement_status.html', {'student': student})

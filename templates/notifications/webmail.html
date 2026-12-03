@@ -220,8 +220,8 @@
     </div>
     
     {% if email_list %}
-    <div class="selector-control">
-        <form method="GET" action="{% url 'notifications:webmail' %}" id="inbox-form">
+    <div class="selector-control" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <form method="GET" action="{% url 'notifications:webmail' %}" id="inbox-form" style="display: inline-flex; align-items: center;">
             <span class="email-meta-label" style="margin-right: 8px;">Viewing Inbox for:</span>
             <select name="email" onchange="document.getElementById('inbox-form').submit()">
                 {% for item in email_list %}
@@ -231,6 +231,11 @@
                 {% endfor %}
             </select>
         </form>
+        {% if selected_student %}
+            <a href="{% url 'students:student_detail' pk=selected_student.pk %}" class="btn btn-secondary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <i class="fa-solid fa-user-graduate"></i> Go to Student Details
+            </a>
+        {% endif %}
     </div>
     {% else %}
     <div style="font-size: 13px; font-weight: 600; color: var(--primary); background-color: var(--info-bg); padding: 6px 12px; border-radius: 50px;">
@@ -282,21 +287,42 @@
                     <div class="sender-recipient-info">
                         <div>
                             <span class="email-meta-label">From:</span>
-                            <span class="email-meta-val">Placement Portal &lt;placement@example.com&gt;</span>
+                            <span class="email-meta-val">PlacePortal Placement Cell &lt;{{ from_email }}&gt;</span>
                         </div>
                         <div>
                             <span class="email-meta-label">To:</span>
                             <span class="email-meta-val">{{ active_email.recipient }}</span>
+                            {% if selected_student and active_email.recipient == selected_email %}
+                                <a href="{% url 'students:student_detail' pk=selected_student.pk %}" style="margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Student Profile
+                                </a>
+                            {% endif %}
                         </div>
                     </div>
-                    <div class="email-date" style="font-size: 13px; font-weight: 500;">
-                        <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
-                        {{ active_email.sent_at|date:"F d, Y - g:i A" }}
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="email-date" style="font-size: 13px; font-weight: 500;">
+                            <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
+                            {{ active_email.sent_at|date:"F d, Y - g:i A" }}
+                        </div>
+                        {% if user.role in 'admin,officer,company' %}
+                            <form method="POST" action="{% url 'notifications:send_real_email' pk=active_email.pk %}" style="display: inline-block; margin: 0;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;" title="Send this email to student's real inbox">
+                                    <i class="fa-solid fa-paper-plane"></i> Send to Real Email
+                                </button>
+                            </form>
+                        {% endif %}
                     </div>
                 </div>
             </div>
             
-            <div class="email-detail-body">{{ active_email.body }}</div>
+            <div class="email-detail-body">
+                {% if '<' in active_email.body and '>' in active_email.body %}
+                    <div class="email-rendered-html">{{ active_email.body|safe }}</div>
+                {% else %}
+                    <div style="white-space: pre-line; line-height: 1.7; font-size: 14px; color: #334155;">{{ active_email.body }}</div>
+                {% endif %}
+            </div>
         {% else %}
             <div class="empty-state">
                 <i class="fa-regular fa-envelope-open"></i>

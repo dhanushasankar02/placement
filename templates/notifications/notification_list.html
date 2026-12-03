@@ -4,9 +4,22 @@
 
 {% block content %}
 <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 20px;">
-        <h2>My Notifications</h2>
-        <a href="{% url 'notifications:unread_notifications' %}" style="font-size: 13px; font-weight: 600;">Show Unread Only</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+        <div>
+            <h2 style="margin: 0;">My Notifications</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0;">View all system and application activity in chronological lifecycle order.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+            <span style="color: var(--text-muted); font-weight: 500;">Sort:</span>
+            <a href="?sort=asc" class="btn {% if sort_order == 'asc' %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 5px 12px; font-size: 12px; text-decoration: none;">
+                <i class="fa-solid fa-arrow-down-short-wide"></i> Timeline (Step-by-Step)
+            </a>
+            <a href="?sort=desc" class="btn {% if sort_order == 'desc' %}btn-primary{% else %}btn-secondary{% endif %}" style="padding: 5px 12px; font-size: 12px; text-decoration: none;">
+                <i class="fa-solid fa-arrow-up-wide-short"></i> Newest First
+            </a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="{% url 'notifications:unread_notifications' %}" style="font-size: 13px; font-weight: 600; text-decoration: none;">Show Unread Only</a>
+        </div>
     </div>
     
     {% if notifications %}
